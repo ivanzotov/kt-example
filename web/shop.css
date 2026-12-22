@@ -1,0 +1,6 @@
+:root { --brand: #7a3e9d; --ink: #2a2430; --quiet: #6d6476; --line: #e4dfe8 }
+body { margin: 0; padding: 40px; background: #f8f6f9; color: var(--ink); font: 16px/24px Figtree, system-ui, sans-serif }
+button { padding: 10px 20px; border: 0; border-radius: 10px; background: var(--brand); color: #fff; font: inherit; font-weight: 600 }
+.order { width: 440px; box-sizing: border-box; padding: 24px; border: 1px solid var(--line); border-radius: 14px; background: #fff }
+.order h1 { margin: 0 0 8px; font-size: 24px; line-height: 32px }
+.order p { margin: 0 0 24px; color: var(--quiet) }
