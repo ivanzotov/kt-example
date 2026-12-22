@@ -16,6 +16,26 @@ function shop(post, copies = 1) {
 }
 
 test('a paid order', async () => assert.equal((await shop(paid).pay()).body.order, 2071))
+test('two clicks charge the card once', async () => {
+  let charged = 0
+  const {pay, orders} = shop(async () => { charged++; return {id: 'ch_1'} })
+  const [first, second] = await Promise.all([pay(), pay()])
+  assert.equal(charged, 1)
+  assert.equal(orders.length, 1)
+  assert.deepEqual(first, second)
+})
+test('a sold-out book is never charged', async () => {
+  let charged = 0
+  assert.equal((await shop(async () => { charged++ }, 0).pay()).status, 410)
+  assert.equal(charged, 0)
+})
+test('the book waits for a second attempt', async () => {
+  let silent = true
+  const {pay, stock} = shop(async () => { if (silent) throw new Error('timeout'); return {id: 'ch_2'} })
+  assert.equal((await pay()).status, 503)
+  assert.ok(stock.held.has(77))
+  silent = false
+  assert.equal((await pay()).status, 201)
+})
 test('a refused card', async () => assert.equal((await shop(async () => ({status: 402})).pay()).status, 402))
-test('no copies left', async () => assert.equal((await shop(paid, 0).pay()).status, 410))
 test('Stripe does not answer', async () => assert.equal((await shop(async () => { throw new Error('timeout') }).pay()).status, 503))

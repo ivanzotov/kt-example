@@ -5,6 +5,7 @@ export const orders = (first = 2071) => {
   const all = []
   return {
     all,
+    findByCart: (id) => all.find((order) => order.cart === id),
     save(cart, payment) {
       const order = {id: first + all.length, cart: cart.id, book: cart.book, total: cart.total, payment}
       all.push(order)
